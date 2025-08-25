@@ -1,0 +1,472 @@
+/* InsuranceSection.css */
+.insurance-section {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e6eef7 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.insurance-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease 0.2s forwards;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease 0.4s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Protection Grid */
+.protection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+.protection-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.protection-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.protection-card.slideInUp {
+    animation: slideInUp 1s ease forwards;
+}
+
+.protection-card.zoomIn {
+    animation: zoomIn 1s ease forwards;
+}
+
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.protection-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.protection-content {
+    position: relative;
+    z-index: 2;
+}
+
+.protection-icon-container {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 2rem;
+}
+
+.protection-icon-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.1;
+    transition: all 0.4s ease;
+}
+
+.protection-card:hover .protection-icon-bg {
+    opacity: 0.15;
+    transform: scale(1.2);
+}
+
+.protection-icon {
+    font-size: 3rem;
+    position: relative;
+    z-index: 2;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+}
+
+.protection-card:hover .protection-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.2));
+}
+
+.protection-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.protection-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1a1a2e;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.protection-card:hover .protection-title {
+    color: var(--accent-color);
+}
+
+.protection-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+.protection-benefits {
+    margin-bottom: 2rem;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.benefit-item:last-child {
+    border-bottom: none;
+}
+
+.benefit-item:hover {
+    background: #f8f9fa;
+    padding-left: 0.5rem;
+    border-radius: 8px;
+}
+
+.benefit-check {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 20px;
+}
+
+/* Helpline Styles */
+.helpline-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    border-left: 4px solid var(--accent-color);
+}
+
+.helpline-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.helpline-number {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.helpline-number:hover {
+    color: #1a1a2e;
+    transform: scale(1.05);
+}
+
+.helpline-note {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* CTA Button */
+.protection-cta {
+    width: 100%;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.protection-cta:hover {
+    background: color-mix(in srgb, var(--accent-color) 90%, black);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-arrow {
+    transition: transform 0.3s ease;
+}
+
+.protection-cta:hover .cta-arrow {
+    transform: translateX(5px);
+}
+
+/* Glow Effect */
+.protection-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(0,0,0,0.02), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.protection-card:hover .protection-glow {
+    opacity: 1;
+}
+
+/* Trust Badge */
+.trust-badge {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease 0.6s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trust-badge.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.trust-icon {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.trust-content h3 {
+    font-size: 1.3rem;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.trust-content p {
+    color: #666;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .insurance-section {
+        padding: 4rem 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 2.3rem;
+    }
+    
+    .protection-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    
+    .protection-card {
+        padding: 2rem;
+    }
+    
+    .protection-icon-container {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .protection-icon {
+        font-size: 2.5rem;
+    }
+    
+    .trust-badge {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 3rem;
+    }
+    
+    .protection-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .protection-card {
+        padding: 1.8rem 1.5rem;
+    }
+    
+    .protection-title {
+        font-size: 1.4rem;
+    }
+    
+    .protection-description {
+        font-size: 1rem;
+    }
+    
+    .helpline-number {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .insurance-section {
+        padding: 3rem 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .protection-card {
+        padding: 1.5rem 1.2rem;
+    }
+    
+    .protection-icon-container {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .protection-icon {
+        font-size: 2.2rem;
+    }
+    
+    .protection-title {
+        font-size: 1.3rem;
+    }
+    
+    .benefit-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* Security Shield Animation */
+@keyframes shieldPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    }
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 20px var(--accent-color));
+    }
+}
+
+.protection-card:hover .protection-icon {
+    animation: shieldPulse 2s ease-in-out infinite;
+}
